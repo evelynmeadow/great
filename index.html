@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>American Airlines — Book Flights, Flight Status & My Trips</title>
+  <meta name="description" content="Book flights, check flight status, and manage your trips with American Airlines.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <span>AAdvantage®</span>
+      <span>English</span>
+    </div>
+    <div class="topbar-right">
+      <span>Help</span>
+      <span>Contact Us</span>
+      <button class="btn-login">Log in</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="container">
+    <a href="#" class="logo" onclick="navigate('home');return false;">
+      <img src="https://www.aa.com/content/images/chrome/rebrand/aa-logo.png" alt="American Airlines" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+      <span class="logo-text" style="display:none"><b>American</b> <span>Airlines</span></span>
+    </a>
+    <nav>
+      <a href="#" id="nav-home" class="active" onclick="navigate('home');return false;">Book</a>
+      <a href="#" id="nav-status" onclick="navigate('status');return false;">Flight Status</a>
+      <a href="#" id="nav-trips" onclick="navigate('trips');return false;">My Trips</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="container">
+      <h1>Where will you <span class="accent">fly</span> next?</h1>
+      <p>Book flights, track status, and manage your trips — all in one place.</p>
+      <div class="booking-widget">
+        <div class="trip-tabs">
+          <button class="active" onclick="setTripType(this,'roundtrip')">Round trip</button>
+          <button onclick="setTripType(this,'oneway')">One-way</button>
+          <button onclick="setTripType(this,'multicity')">Multi-city</button>
+        </div>
+        <div class="booking-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>From</label>
+              <input type="text" id="book-from" placeholder="City or airport">
+            </div>
+            <div class="form-group">
+              <label>To</label>
+              <input type="text" id="book-to" placeholder="City or airport">
+            </div>
+            <div class="form-group">
+              <label>Depart</label>
+              <input type="date" id="book-depart">
+            </div>
+            <div class="form-group" id="return-field">
+              <label>Return</label>
+              <input type="date" id="book-return">
+            </div>
+            <div>
+              <button class="btn-primary" onclick="alert('Search functionality — demo only')">🔍 Search flights</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="quick-links">
+      <a href="#" class="quick-link card" onclick="navigate('status');return false;">
+        <div class="icon-box">✈️</div>
+        <h3>Flight Status</h3>
+        <p>Real-time updates on departures and arrivals.</p>
+        <span class="link-text">Check status →</span>
+      </a>
+      <a href="#" class="quick-link card" onclick="navigate('trips');return false;">
+        <div class="icon-box">🔒</div>
+        <h3>My Trips</h3>
+        <p>View your itinerary with confirmation code.</p>
+        <span class="link-text">Find booking →</span>
+      </a>
+      <div class="quick-link card">
+        <div class="icon-box">⭐</div>
+        <h3>AAdvantage®</h3>
+        <p>Earn miles and enjoy exclusive member perks.</p>
+        <span class="link-text">Learn more →</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="features-strip">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="icon-circle">📶</div>
+          <h4>Free Wi-Fi</h4>
+          <p>Stay connected on most flights</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon-circle">🛡️</div>
+          <h4>Flexible Booking</h4>
+          <p>No change fees on most fares</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon-circle">🕐</div>
+          <h4>24/7 Support</h4>
+          <p>Help whenever you need it</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon-circle">⭐</div>
+          <h4>Earn Miles</h4>
+          <p>AAdvantage® rewards on every trip</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== FLIGHT STATUS PAGE ========== -->
+<div id="page-status" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <h1>Flight Status</h1>
+      <p>Track your flight in real-time</p>
+    </div>
+  </section>
+  <div class="container" style="max-width:800px;padding-top:32px;padding-bottom:48px;">
+    <div class="card" style="padding:24px;margin-bottom:24px;">
+      <div class="search-tabs">
+        <button class="active" id="st-tab-flight" onclick="setSearchType('flight')">Flight number</button>
+        <button id="st-tab-route" onclick="setSearchType('route')">Route</button>
+      </div>
+      <div class="search-row" id="search-flight-row">
+        <div class="form-group">
+          <label>Flight number</label>
+          <input type="text" id="fs-flight" placeholder="">
+        </div>
+        <div class="form-group small">
+          <label>Date</label>
+          <input type="date" id="fs-date">
+        </div>
+        <div><button class="btn-primary" onclick="doFlightSearch()">🔍 Search</button></div>
+      </div>
+      <div class="search-row" id="search-route-row" style="display:none;">
+        <div class="form-group">
+          <label>From</label>
+          <input type="text" id="fs-from" placeholder="">
+        </div>
+        <div class="form-group">
+          <label>To</label>
+          <input type="text" id="fs-to" placeholder="">
+        </div>
+        <div class="form-group small">
+          <label>Date</label>
+          <input type="date" id="fs-date2">
+        </div>
+        <div><button class="btn-primary" onclick="doFlightSearch()">🔍 Search</button></div>
+      </div>
+    </div>
+    <div id="flight-results"></div>
+  </div>
+</div>
+
+<!-- ========== MY TRIPS PAGE ========== -->
+<div id="page-trips" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <h1>My Trips</h1>
+      <p>Access your booking details, manage your itinerary, and stay updated on your upcoming travel.</p>
+    </div>
+  </section>
+  <div class="container" style="max-width:900px;padding-top:40px;padding-bottom:48px;">
+
+    <div class="card lookup-card">
+      <div class="card-gradient-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">🔒</div>
+          <div>
+            <h2>Retrieve Your Booking</h2>
+            <p>Enter your details to access your trip information</p>
+          </div>
+        </div>
+      </div>
+      <div class="lookup-form-body">
+        <div class="lookup-tabs">
+          <button class="active" id="lt-pnr" onclick="setLookupMethod('pnr')">Confirmation Code</button>
+          <button id="lt-ticket" onclick="setLookupMethod('ticket')">Ticket Number</button>
+        </div>
+        <div class="form-row" id="lookup-pnr-row">
+          <div class="form-group">
+            <label>Confirmation code (PNR)</label>
+            <input type="text" id="inp-pnr" placeholder="e.g. ABC123" maxlength="6" style="text-transform:uppercase;letter-spacing:3px;font-family:'Courier New',monospace;">
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" id="inp-last-pnr" placeholder="As shown on booking">
+          </div>
+        </div>
+        <div class="form-row" id="lookup-ticket-row" style="display:none;">
+          <div class="form-group">
+            <label>Ticket number</label>
+            <input type="text" id="inp-ticket" placeholder="13-digit number" maxlength="13" style="font-family:'Courier New',monospace;letter-spacing:2px;">
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" id="inp-last-ticket" placeholder="As shown on booking">
+          </div>
+        </div>
+        <div id="lookup-error" class="error-msg" style="display:none;"></div>
+        <button class="btn-primary full-width" onclick="doBookingLookup()">🔍 Find my booking</button>
+      </div>
+    </div>
+
+    <div id="booking-results" style="display:none;margin-top:32px;">
+      <!-- Filled by JS -->
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card card">
+        <div class="icon-box">🛡️</div>
+        <div>
+          <h3>Secure Access</h3>
+          <p>Your booking details are protected with industry-standard encryption.</p>
+        </div>
+      </div>
+      <div class="info-card card">
+        <div class="icon-box">🕐</div>
+        <div>
+          <h3>Real-Time Updates</h3>
+          <p>Get the latest flight status, gate changes, and delay notifications.</p>
+        </div>
+      </div>
+      <div class="info-card card">
+        <div class="icon-box">🎧</div>
+        <div>
+          <h3>24/7 Support</h3>
+          <p>Need help? Our customer service team is available around the clock.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-content">
+    <!-- Filled by JS -->
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h5>About Us</h5><a href="#">Company Info</a><a href="#">Careers</a><a href="#">News</a></div>
+      <div><h5>Help</h5><a href="#">FAQs</a><a href="#">Contact Us</a><a href="#">Accessibility</a></div>
+      <div><h5>Programs</h5><a href="#">AAdvantage®</a><a href="#">Business Extra</a><a href="#">Cargo</a></div>
+      <div><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookies</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <img src="https://www.aa.com/content/images/chrome/rebrand/aa-logo.png" alt="AA" onerror="this.style.display='none'">
+        <span>American Airlines</span>
+      </div>
+      <span class="footer-copy">© 2026 American Airlines. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
